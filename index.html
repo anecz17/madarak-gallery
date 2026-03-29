@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madarak — Supplementary Figures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c1117;
+    --bg-card: #151d27;
+    --bg-card-hover: #1a2535;
+    --text: #e2e8f0;
+    --text-muted: #8896a8;
+    --accent: #48bb78;
+    --accent-dim: rgba(72, 187, 120, 0.15);
+    --accent-glow: rgba(72, 187, 120, 0.08);
+    --border: rgba(255,255,255,0.06);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Source Sans 3', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-glow) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(72,187,120,0.03) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero .subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0.5rem auto 0;
+    font-weight: 300;
+  }
+  .hero .authors {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    font-weight: 400;
+  }
+
+  /* ── Navigation dots ── */
+  .section-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(12,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .section-nav a:hover,
+  .section-nav a.active {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* ── Sections ── */
+  .section {
+    padding: 2rem 1.5rem 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    opacity: 0.7;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #fff;
+  }
+
+  /* ── Image grid ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 520px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid .figure--wide { grid-column: 1 / -1; }
+  }
+
+  .figure {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .figure:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(72,187,120,0.15);
+  }
+  .figure img {
+    width: 100%;
+    display: block;
+    cursor: zoom-in;
+    transition: opacity 0.3s;
+  }
+  .figure img[src=""] {
+    min-height: 180px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--bg-card),
+      var(--bg-card) 10px,
+      rgba(255,255,255,0.02) 10px,
+      rgba(255,255,255,0.02) 20px
+    );
+  }
+  .figure figcaption {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .figure figcaption strong {
+    color: var(--text);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  /* ── Lightbox ── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  .lightbox-caption {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: rgba(12,17,23,0.8);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    max-width: 80%;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  /* ── Animations ── */
+  .figure {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .figure:nth-child(1) { animation-delay: 0.05s; }
+  .figure:nth-child(2) { animation-delay: 0.1s; }
+  .figure:nth-child(3) { animation-delay: 0.15s; }
+  .figure:nth-child(4) { animation-delay: 0.2s; }
+  .figure:nth-child(5) { animation-delay: 0.25s; }
+  .figure:nth-child(6) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO — Update title, subtitle, and authors
+     ═══════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-label">Supplementary Figures</div>
+  <h1>Weather Radar–Based Bird Population Estimation in the <em>East Carpathian Basin</em></h1>
+  <p class="subtitle">
+    Radar-camera calibration, thermal drone validation, and field site imagery for the Madarak project.
+  </p>
+  <p class="authors">Andris &amp; Tibor Szép — University of Nyíregyháza</p>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     SECTION NAV — Add/remove sections as needed
+     ═══════════════════════════════════════════ -->
+<nav class="section-nav" id="nav">
+  <a href="#field-sites">Sites</a>
+  <a href="#radar-camera">Radar-Camera</a>
+  <a href="#thermal-drone">Thermal Drone</a>
+  <a href="#results">Results</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — FIELD SITES
+     ═══════════════════════════════════════════ -->
+<section class="section" id="field-sites">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Field Sites</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <!-- INSTRUCTIONS:
+         1. Put your image files in an "img/" folder next to this HTML file.
+         2. Replace src="" with src="img/your-filename.jpg"
+         3. Update the <strong> label and caption text.
+         4. Add class "figure--wide" to make a figure span full width.
+         5. Copy/paste a <figure> block to add more images.
+    -->
+
+    <figure class="figure figure--wide">
+      <img src="" alt="Balvany field site panorama">
+      <figcaption>
+        <strong>Fig S1. Balvány field site overview</strong>
+        Panoramic view of the Balvány camera installation showing the Canon EOS R7 setup and surrounding landscape.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="Bekas field site">
+      <figcaption>
+        <strong>Fig S2. Békás field site</strong>
+        Camera station and surrounding reed-bed habitat.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="Camera installation detail">
+      <figcaption>
+        <strong>Fig S3. Camera installation</strong>
+        Canon EOS R7 with weatherproof housing at the Balvány 2 position.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — RADAR-CAMERA CALIBRATION
+     ═══════════════════════════════════════════ -->
+<section class="section" id="radar-camera">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Radar–Camera Calibration</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <figure class="figure figure--wide">
+      <img src="" alt="Radar-camera overlap geometry">
+      <figcaption>
+        <strong>Fig S4. Radar beam–camera FOV overlap</strong>
+        Geometric projection showing the radar beam sweep intersection with the camera viewing pyramid.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="Beam height profile">
+      <figcaption>
+        <strong>Fig S5. Beam height profile</strong>
+        Altitude of the radar beam center as a function of distance from the radar station.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="DBZH reflectivity extraction">
+      <figcaption>
+        <strong>Fig S6. Reflectivity extraction</strong>
+        DBZH values extracted from the ODIM HDF5 polar volume within the overlap region.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — THERMAL DRONE ML PIPELINE
+     ═══════════════════════════════════════════ -->
+<section class="section" id="thermal-drone">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Thermal Drone Detection</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <figure class="figure">
+      <img src="" alt="YOLO+SAHI detections">
+      <figcaption>
+        <strong>Fig S7. YOLO+SAHI detections</strong>
+        Bird detections on thermal drone imagery using sliced inference.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="SAM segmentation">
+      <figcaption>
+        <strong>Fig S8. SAM segmentation masks</strong>
+        Grounding DINO + SAM zero-shot segmentation on thermal imagery.
+      </figcaption>
+    </figure>
+
+    <figure class="figure figure--wide">
+      <img src="" alt="Detection comparison">
+      <figcaption>
+        <strong>Fig S9. Method comparison</strong>
+        Side-by-side comparison of classical CV (blob detection, LoG) vs. ML approaches on canopy-adjacent thermal frames.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — RESULTS
+     ═══════════════════════════════════════════ -->
+<section class="section" id="results">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Results</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <figure class="figure figure--wide">
+      <img src="" alt="Population estimation results">
+      <figcaption>
+        <strong>Fig S10. Population estimation</strong>
+        Estimated bird counts from radar reflectivity vs. ground-truth camera counts during peak migration events.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="Time series">
+      <figcaption>
+        <strong>Fig S11. Temporal patterns</strong>
+        Diel activity patterns of swallow roost formation captured across multiple evenings.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="" alt="Migration corridor">
+      <figcaption>
+        <strong>Fig S12. Migration corridor</strong>
+        Spatial distribution of radar biological echoes across the East Carpathian Basin study area.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<footer class="footer">
+  Madarak Project · University of Nyíregyháza · Montana State University
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     LIGHTBOX (tap-to-zoom) — no edits needed
+     ═══════════════════════════════════════════ -->
+<div class="lightbox" id="lightbox">
+  <img src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+  // ── Lightbox ──
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  const lbCap = document.getElementById('lightbox-caption');
+
+  document.querySelectorAll('.figure img').forEach(img => {
+    img.addEventListener('click', () => {
+      if (!img.src || img.getAttribute('src') === '') return;
+      lbImg.src = img.src;
+      lbCap.textContent = img.closest('.figure').querySelector('figcaption strong')?.textContent || '';
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // ── Sticky nav active state ──
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.section-nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.section-nav a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
