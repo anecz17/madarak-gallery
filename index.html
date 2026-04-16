@@ -8,15 +8,19 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0c1117;
-    --bg-card: #151d27;
-    --bg-card-hover: #1a2535;
-    --text: #e2e8f0;
-    --text-muted: #8896a8;
-    --accent: #48bb78;
-    --accent-dim: rgba(72, 187, 120, 0.15);
-    --accent-glow: rgba(72, 187, 120, 0.08);
-    --border: rgba(255,255,255,0.06);
+    --navy: #1B2A4A;
+    --rust: #C2603F;
+    --cream: #F5F0E6;
+    --sage: #7A9E7E;
+    --bg: #F5F0E6;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fefcf8;
+    --text: #1B2A4A;
+    --text-muted: #4A5568;
+    --accent: #C2603F;
+    --accent-dim: rgba(194, 96, 63, 0.10);
+    --accent-glow: rgba(194, 96, 63, 0.06);
+    --border: rgba(27,42,74,0.10);
     --font-display: 'DM Serif Display', Georgia, serif;
     --font-body: 'Source Sans 3', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -46,8 +50,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-glow) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(72,187,120,0.03) 0%, transparent 40%);
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(27,42,74,0.06) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(122,158,126,0.06) 0%, transparent 40%);
     pointer-events: none;
   }
   .hero-label {
@@ -55,7 +59,7 @@
     font-size: 0.7rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--sage);
     margin-bottom: 0.75rem;
     opacity: 0.9;
   }
@@ -65,11 +69,11 @@
     font-weight: 400;
     line-height: 1.2;
     margin-bottom: 0.5rem;
-    color: #fff;
+    color: var(--navy);
   }
   .hero h1 em {
     font-style: italic;
-    color: var(--accent);
+    color: var(--rust);
   }
   .hero .subtitle {
     font-size: 0.95rem;
@@ -84,6 +88,17 @@
     margin-top: 1rem;
     font-weight: 400;
   }
+  .hero .affiliations {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    margin-top: 0.3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+    font-weight: 300;
+  }
 
   /* ── Navigation dots ── */
   .section-nav {
@@ -94,7 +109,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(12,17,23,0.85);
+    background: rgba(245,240,230,0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
@@ -133,14 +148,14 @@
   .section-number {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--accent);
-    opacity: 0.7;
+    color: var(--sage);
+    opacity: 0.8;
   }
   .section-title {
     font-family: var(--font-display);
     font-size: 1.3rem;
     font-weight: 400;
-    color: #fff;
+    color: var(--navy);
   }
 
   /* ── Image grid ── */
@@ -150,8 +165,7 @@
     gap: 1rem;
   }
   @media (min-width: 520px) {
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    .gallery-grid .figure--wide { grid-column: 1 / -1; }
+    .gallery-grid { grid-template-columns: 1fr; }
   }
 
   .figure {
@@ -159,11 +173,13 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
-    transition: background 0.25s, border-color 0.25s;
+    box-shadow: 0 1px 4px rgba(27,42,74,0.04);
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
   }
   .figure:hover {
     background: var(--bg-card-hover);
-    border-color: rgba(72,187,120,0.15);
+    border-color: rgba(194,96,63,0.3);
+    box-shadow: 0 2px 12px rgba(27,42,74,0.06);
   }
   .figure img {
     width: 100%;
@@ -175,10 +191,10 @@
     min-height: 180px;
     background: repeating-linear-gradient(
       -45deg,
-      var(--bg-card),
-      var(--bg-card) 10px,
-      rgba(255,255,255,0.02) 10px,
-      rgba(255,255,255,0.02) 20px
+      #f0ebe0,
+      #f0ebe0 10px,
+      #ebe5d8 10px,
+      #ebe5d8 20px
     );
   }
   .figure figcaption {
@@ -221,14 +237,165 @@
     left: 50%;
     transform: translateX(-50%);
     font-size: 0.8rem;
-    color: var(--text-muted);
-    background: rgba(12,17,23,0.8);
+    color: #F5F0E6;
+    background: rgba(27,42,74,0.85);
     padding: 0.4rem 1rem;
     border-radius: 4px;
     max-width: 80%;
     text-align: center;
     pointer-events: none;
   }
+
+  /* ── Calibration thumbnail grid ── */
+  .calib-thumbs {
+    display: grid;
+    grid-template-columns: auto repeat(4, 1fr);
+    gap: 3px;
+    background: var(--navy);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .calib-thumbs .ct-corner {
+    background: var(--navy);
+    min-width: 48px;
+  }
+  .calib-thumbs .ct-col {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.4rem 0.25rem;
+    white-space: nowrap;
+  }
+  .calib-thumbs .ct-row {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.4rem;
+  }
+  .calib-thumbs .ct-cell {
+    background: #111;
+    overflow: hidden;
+  }
+  .calib-thumbs .ct-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 3/2;
+    transition: transform 0.2s;
+  }
+  .calib-thumbs .ct-cell:hover img { transform: scale(1.05); }
+
+  /* ── Fullscreen calibration viewer ── */
+  .calib-fs {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: #000;
+  }
+  .calib-fs.open { display: block; }
+  .calib-fs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 100vw);
+    grid-template-rows: repeat(5, 100vh);
+    overflow: auto;
+    scroll-snap-type: both mandatory;
+    -webkit-overflow-scrolling: touch;
+    width: 100vw;
+    height: 100vh;
+  }
+  .calib-fs-cell {
+    width: 100vw;
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    padding: 2rem;
+  }
+  .calib-fs-cell img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: none;
+  }
+  .calib-fs-cell.zoomed {
+    overflow: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    cursor: grab;
+    scroll-snap-align: none;
+  }
+  .calib-fs-cell.zoomed img {
+    max-width: none;
+    max-height: none;
+    width: auto;
+    height: auto;
+    cursor: zoom-out;
+  }
+  /* HUD labels */
+  .calib-fs-hud {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 2001;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .calib-fs-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+  .calib-fs-close {
+    pointer-events: auto;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 1.2rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .calib-fs-close:hover { background: rgba(255,255,255,0.3); }
+  /* swipe hint */
+  .calib-fs-hint {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2001;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.7);
+    background: rgba(0,0,0,0.5);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+  .calib-fs-hint.hidden { opacity: 0; }
 
   /* ── Footer ── */
   .footer {
@@ -238,6 +405,22 @@
     color: var(--text-muted);
     opacity: 0.6;
   }
+  .footer-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .footer-logos img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .footer-logos img:hover { opacity: 1; }
 
   /* ── Animations ── */
   .figure {
@@ -251,6 +434,8 @@
   .figure:nth-child(4) { animation-delay: 0.2s; }
   .figure:nth-child(5) { animation-delay: 0.25s; }
   .figure:nth-child(6) { animation-delay: 0.3s; }
+  .figure:nth-child(7) { animation-delay: 0.35s; }
+  .figure:nth-child(8) { animation-delay: 0.4s; }
 
   @keyframes fadeUp {
     to { opacity: 1; transform: translateY(0); }
@@ -264,62 +449,59 @@
      ═══════════════════════════════════════════ -->
 <header class="hero">
   <div class="hero-label">Supplementary Figures</div>
-  <h1>Weather Radar–Based Bird Population Estimation in the <em>East Carpathian Basin</em></h1>
+  <h1>Swallow Population Estimation Using Weather Radars in the <em>East Carpathian Basin</em></h1>
   <p class="subtitle">
-    Radar-camera calibration, thermal drone validation, and field site imagery for the Madarak project.
+    Turning routine weather observations into a continuous, non-invasive wildlife habitat monitoring tool </p>
+  <p class="authors">András Necz¹ · Prof. Tibor Szép² · Marianna Hadvári³</p>
+  <p class="affiliations">
+    ¹ Montana State University, Gianforte School of Computing  · ² University of Nyíregyháza, BirdLife Hungary  · ³ HungaroMet, Hungary
   </p>
-  <p class="authors">Andris &amp; Tibor Szép — University of Nyíregyháza</p>
 </header>
 
 <!-- ═══════════════════════════════════════════
      SECTION NAV — Add/remove sections as needed
      ═══════════════════════════════════════════ -->
 <nav class="section-nav" id="nav">
-  <a href="#field-sites">Sites</a>
-  <a href="#radar-camera">Radar-Camera</a>
+  <a href="#migration">Migration</a>
+  <a href="#nesting">Nesting</a>
+  <a href="#radar-detections">Radar</a>
+  <a href="#tokaj">Tokaj</a>
   <a href="#thermal-drone">Thermal Drone</a>
-  <a href="#results">Results</a>
+  <a href="#pixel-calibration">Pixel Calibration</a>
+  <a href="#radar-camera">Radar–Camera</a>
 </nav>
 
 <!-- ═══════════════════════════════════════════
-     SECTION 1 — FIELD SITES
+     SECTION 1 — MIGRATION OVERVIEW
      ═══════════════════════════════════════════ -->
-<section class="section" id="field-sites">
+<section class="section" id="migration">
   <div class="section-header">
     <span class="section-number">01</span>
-    <h2 class="section-title">Field Sites</h2>
+    <h2 class="section-title">Swallow Migration — The Bigger Picture</h2>
   </div>
   <div class="gallery-grid">
 
-    <!-- INSTRUCTIONS:
-         1. Put your image files in an "img/" folder next to this HTML file.
-         2. Replace src="" with src="img/your-filename.jpg"
-         3. Update the <strong> label and caption text.
-         4. Add class "figure--wide" to make a figure span full width.
-         5. Copy/paste a <figure> block to add more images.
-    -->
-
-    <figure class="figure figure--wide">
-      <img src="" alt="Balvany field site panorama">
+    <figure class="figure">
+      <img src="img/migration/fecske.jpg" alt="Sand martins in flight">
       <figcaption>
-        <strong>Fig S1. Balvány field site overview</strong>
-        Panoramic view of the Balvány camera installation showing the Canon EOS R7 setup and surrounding landscape.
+        <strong>Fig S1. Sand martins (Riparia riparia)</strong>
+        A swarm of sand martins at their riverbank colony — these migratory swallows breed along the Tisza and gather in massive roosts near Tokaj each summer.
       </figcaption>
     </figure>
 
     <figure class="figure">
-      <img src="" alt="Bekas field site">
+      <img src="img/migration/migrationdeviation.png" alt="Migration route deviation">
       <figcaption>
-        <strong>Fig S2. Békás field site</strong>
-        Camera station and surrounding reed-bed habitat.
+        <strong>Fig S1. Migration routes</strong>
+        Autumn (red) and spring (green) migration paths showing maximum deviation from the great circle route — the East Carpathian Basin lies along a major flyway.
       </figcaption>
     </figure>
 
     <figure class="figure">
-      <img src="" alt="Camera installation detail">
+      <img src="img/migration/radarok-696x0.jpg" alt="Hungarian radar network">
       <figcaption>
-        <strong>Fig S3. Camera installation</strong>
-        Canon EOS R7 with weatherproof housing at the Balvány 2 position.
+        <strong>Fig S3. Hungarian weather radar network</strong>
+        Coverage of the five C-band weather radars operated by HungaroMet. The Napkor radar (NE Hungary) covers the Tokaj study area.
       </figcaption>
     </figure>
 
@@ -327,118 +509,226 @@
 </section>
 
 <!-- ═══════════════════════════════════════════
-     SECTION 2 — RADAR-CAMERA CALIBRATION
+     SECTION 2 — NESTING SITES ON THE TISZA
+     ═══════════════════════════════════════════ -->
+<section class="section" id="nesting">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Nesting Sites on the River Tisza</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <figure class="figure figure--wide">
+      <img src="img/migration/Tisza.jpg" alt="River Tisza with swallows">
+      <figcaption>
+        <strong>Fig S1. The River Tisza</strong>
+        Sand martins and barn swallows flying over the Tisza — the eroded clay banks along the river provide ideal nesting habitat.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <video src="img/migration/VID_20250616_174737.mp4" controls muted playsinline style="width:100%;display:block;cursor:default;"></video>
+      <figcaption>
+        <strong>Fig S2. Swallows on the Tisza</strong>
+        Video from the boat during a nest-site survey on the Tisza, June 2025.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="img/migration/Tibor2.jpg" alt="Prof. Tibor Szép inspecting nests">
+      <figcaption>
+        <strong>Fig S3. Fieldwork — nest inspection</strong>
+        Prof. Tibor Szép measuring and checking sand martin nest burrows along the Tisza, June 2025.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — TOKAJ RESEARCH SITES
+     ═══════════════════════════════════════════ -->
+<section class="section" id="tokaj">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Tokaj — Nightly Roosting Sites</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <figure class="figure">
+      <img src="img/sites/tokaj_zoom_composite.png" alt="Study area zoom sequence from SE Europe to Taktaköz">
+      <figcaption>
+        <strong>Fig S4. Study area overview</strong>
+        Zoom sequence from South-East Europe (left) through East Hungary (center) to the Taktaköz roosting site (right) — the primary research area near Tokaj.
+      </figcaption>
+    </figure>
+    
+    <figure class="figure">
+      <img src="img/sites/Tokaj2.jpg" alt="Reed-bed habitat at dusk">
+      <figcaption>
+        <strong>Fig S5. Reed-bed habitat</strong>
+        The dense reed-bed where swallows roost overnight, with the Tokaj hills visible in the background.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="img/gif/radar_napkor_20250910.gif" alt="Radar detection animation — 10 September 2025">
+      <figcaption>
+        <strong>Fig S12. Napkor radar — 10 September 2025</strong>
+        Animated radar reflectivity showing swallow roost formation at dusk. The biological echo appears and intensifies as thousands of birds gather before settling into the reed-beds.
+      </figcaption>
+    </figure>
+
+    <figure class="figure figure--wide">
+      <img src="img/gif/radar_napkor_20250914.gif" alt="Radar detection animation — 14 September 2025">
+      <figcaption>
+        <strong>Fig S13. Napkor radar — 14 September 2025</strong>
+        A second evening of radar-detected roost formation, showing the characteristic ring-shaped biological echo expanding and contracting as swallows swarm above the roosting site.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — THERMAL DRONE SURVEY
+     ═══════════════════════════════════════════ -->
+<section class="section" id="thermal-drone">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Thermal Drone Survey</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <figure class="figure figure--wide">
+      <img src="img/thermal/drone.png" alt="Thermal drone scanning nightly roosting site">
+      <figcaption>
+        <strong>Fig S14. Thermal drone survey concept</strong>
+        A thermal-equipped drone scans the nightly roosting site from above, detecting individual birds by their heat signatures within the dense reed-bed vegetation.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="img/thermal/Screenshot From 2026-04-01 00-11-23.png" alt="Thermal drone image of birds">
+      <figcaption>
+        <strong>Fig S15. Thermal image — raw</strong>
+        Raw thermal drone image showing birds roosting in vegetation. Individual heat signatures are visible against the cooler plant canopy.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="img/thermal/Screenshot From 2026-04-01 00-11-36.png" alt="Thermal drone detections">
+      <figcaption>
+        <strong>Fig S16. Thermal image — detections</strong>
+        Detected birds highlighted (purple) on the thermal imagery, providing a ground-truth count for radar calibration.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — PIXEL CALIBRATION
+     ═══════════════════════════════════════════ -->
+<section class="section" id="pixel-calibration">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Pixel Calibration — Bird Size vs. Distance</h2>
+  </div>
+  <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem; line-height:1.5;">
+    <strong style="color:var(--text)">Fig S17.</strong>
+    Bird silhouettes were photographed at five calibrated distances (50 m – 1 000 m).
+    Each image was Sobel-edge-filtered and individual birds were cropped.
+    <em>Click any thumbnail to explore fullscreen.</em>
+  </p>
+
+  <!-- Thumbnail grid -->
+  <div class="calib-thumbs" id="calibThumbs">
+    <div class="ct-corner"></div>
+    <div class="ct-col">Original</div>
+    <div class="ct-col">Sobel</div>
+    <div class="ct-col">Crop A</div>
+    <div class="ct-col">Crop B</div>
+
+    <div class="ct-row">50 m</div>
+    <div class="ct-cell" data-r="0" data-c="0"><img src="img/calib/web/orig_50m.jpg"  loading="lazy" alt="Original 50 m"></div>
+    <div class="ct-cell" data-r="0" data-c="1"><img src="img/calib/web/sobel_50m.jpg" loading="lazy" alt="Sobel 50 m"></div>
+    <div class="ct-cell" data-r="0" data-c="2"><img src="img/calib/web/cropA_50m.jpg" loading="lazy" alt="Crop A 50 m"></div>
+    <div class="ct-cell" data-r="0" data-c="3"><img src="img/calib/web/cropB_50m.jpg" loading="lazy" alt="Crop B 50 m"></div>
+
+    <div class="ct-row">150 m</div>
+    <div class="ct-cell" data-r="1" data-c="0"><img src="img/calib/web/orig_150m.jpg"  loading="lazy" alt="Original 150 m"></div>
+    <div class="ct-cell" data-r="1" data-c="1"><img src="img/calib/web/sobel_150m.jpg" loading="lazy" alt="Sobel 150 m"></div>
+    <div class="ct-cell" data-r="1" data-c="2"><img src="img/calib/web/cropA_150m.jpg" loading="lazy" alt="Crop A 150 m"></div>
+    <div class="ct-cell" data-r="1" data-c="3"><img src="img/calib/web/cropB_150m.jpg" loading="lazy" alt="Crop B 150 m"></div>
+
+    <div class="ct-row">300 m</div>
+    <div class="ct-cell" data-r="2" data-c="0"><img src="img/calib/web/orig_300m.jpg"  loading="lazy" alt="Original 300 m"></div>
+    <div class="ct-cell" data-r="2" data-c="1"><img src="img/calib/web/sobel_300m.jpg" loading="lazy" alt="Sobel 300 m"></div>
+    <div class="ct-cell" data-r="2" data-c="2"><img src="img/calib/web/cropA_300m.jpg" loading="lazy" alt="Crop A 300 m"></div>
+    <div class="ct-cell" data-r="2" data-c="3"><img src="img/calib/web/cropB_300m.jpg" loading="lazy" alt="Crop B 300 m"></div>
+
+    <div class="ct-row">600 m</div>
+    <div class="ct-cell" data-r="3" data-c="0"><img src="img/calib/web/orig_600m.jpg"  loading="lazy" alt="Original 600 m"></div>
+    <div class="ct-cell" data-r="3" data-c="1"><img src="img/calib/web/sobel_600m.jpg" loading="lazy" alt="Sobel 600 m"></div>
+    <div class="ct-cell" data-r="3" data-c="2"><img src="img/calib/web/cropA_600m.jpg" loading="lazy" alt="Crop A 600 m"></div>
+    <div class="ct-cell" data-r="3" data-c="3"><img src="img/calib/web/cropB_600m.jpg" loading="lazy" alt="Crop B 600 m"></div>
+
+    <div class="ct-row">1000 m</div>
+    <div class="ct-cell" data-r="4" data-c="0"><img src="img/calib/web/orig_1000m.jpg"  loading="lazy" alt="Original 1000 m"></div>
+    <div class="ct-cell" data-r="4" data-c="1"><img src="img/calib/web/sobel_1000m.jpg" loading="lazy" alt="Sobel 1000 m"></div>
+    <div class="ct-cell" data-r="4" data-c="2"><img src="img/calib/web/cropA_1000m.jpg" loading="lazy" alt="Crop A 1000 m"></div>
+    <div class="ct-cell" data-r="4" data-c="3"><img src="img/calib/web/cropB_1000m.jpg" loading="lazy" alt="Crop B 1000 m"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 — RADAR–CAMERA CALIBRATION
      ═══════════════════════════════════════════ -->
 <section class="section" id="radar-camera">
   <div class="section-header">
-    <span class="section-number">02</span>
+    <span class="section-number">06</span>
     <h2 class="section-title">Radar–Camera Calibration</h2>
   </div>
   <div class="gallery-grid">
 
     <figure class="figure figure--wide">
-      <img src="" alt="Radar-camera overlap geometry">
+      <img src="img/radar/Crawford3D.png" alt="Radar beam and camera frustum overlap">
       <figcaption>
-        <strong>Fig S4. Radar beam–camera FOV overlap</strong>
-        Geometric projection showing the radar beam sweep intersection with the camera viewing pyramid.
+        <strong>Fig S18. Radar beam–camera FOV overlap</strong>
+        The weather radar beam (blue) and the optical/IR camera frustum (orange) intersect in a shared volume (yellow). Only birds detected within this overlap region contribute to the radar–camera calibration.
       </figcaption>
     </figure>
 
-    <figure class="figure">
-      <img src="" alt="Beam height profile">
-      <figcaption>
-        <strong>Fig S5. Beam height profile</strong>
-        Altitude of the radar beam center as a function of distance from the radar station.
-      </figcaption>
-    </figure>
-
-    <figure class="figure">
-      <img src="" alt="DBZH reflectivity extraction">
-      <figcaption>
-        <strong>Fig S6. Reflectivity extraction</strong>
-        DBZH values extracted from the ODIM HDF5 polar volume within the overlap region.
-      </figcaption>
-    </figure>
-
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════
-     SECTION 3 — THERMAL DRONE ML PIPELINE
-     ═══════════════════════════════════════════ -->
-<section class="section" id="thermal-drone">
-  <div class="section-header">
-    <span class="section-number">03</span>
-    <h2 class="section-title">Thermal Drone Detection</h2>
-  </div>
-  <div class="gallery-grid">
-
-    <figure class="figure">
-      <img src="" alt="YOLO+SAHI detections">
-      <figcaption>
-        <strong>Fig S7. YOLO+SAHI detections</strong>
-        Bird detections on thermal drone imagery using sliced inference.
-      </figcaption>
-    </figure>
-
-    <figure class="figure">
-      <img src="" alt="SAM segmentation">
-      <figcaption>
-        <strong>Fig S8. SAM segmentation masks</strong>
-        Grounding DINO + SAM zero-shot segmentation on thermal imagery.
-      </figcaption>
-    </figure>
 
     <figure class="figure figure--wide">
-      <img src="" alt="Detection comparison">
+      <img src="img/radar/calib.png" alt="Big Swallow vs Small Swallow calibration plot">
       <figcaption>
-        <strong>Fig S9. Method comparison</strong>
-        Side-by-side comparison of classical CV (blob detection, LoG) vs. ML approaches on canopy-adjacent thermal frames.
+        <strong>Fig S19. Big Swallow vs Small Swallow calibration plot</strong>
+        Number of pixels of a swallow from distance.
       </figcaption>
     </figure>
 
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════
-     SECTION 4 — RESULTS
-     ═══════════════════════════════════════════ -->
-<section class="section" id="results">
-  <div class="section-header">
-    <span class="section-number">04</span>
-    <h2 class="section-title">Results</h2>
-  </div>
-  <div class="gallery-grid">
-
-    <figure class="figure figure--wide">
-      <img src="" alt="Population estimation results">
+        <figure class="figure figure--wide">
       <figcaption>
-        <strong>Fig S10. Population estimation</strong>
-        Estimated bird counts from radar reflectivity vs. ground-truth camera counts during peak migration events.
+        There are numbers claimed regarding the total number of birds in the roost site and the correlation between radar reflectivity and bird counts, 
+        but these are not included in the current set of figures. There are more research going on to see if the numbers match up on multiple days, not just on a single night.
+        Current research is finding the angle and overlaps between different radar scans to not count birds twice in a volume, 
+        but to also not undercount birds due to the weakening of the signal.
       </figcaption>
     </figure>
-
-    <figure class="figure">
-      <img src="" alt="Time series">
-      <figcaption>
-        <strong>Fig S11. Temporal patterns</strong>
-        Diel activity patterns of swallow roost formation captured across multiple evenings.
-      </figcaption>
-    </figure>
-
-    <figure class="figure">
-      <img src="" alt="Migration corridor">
-      <figcaption>
-        <strong>Fig S12. Migration corridor</strong>
-        Spatial distribution of radar biological echoes across the East Carpathian Basin study area.
-      </figcaption>
-    </figure>
-
   </div>
 </section>
 
 <footer class="footer">
-  Madarak Project · University of Nyíregyháza · Montana State University
+  <div class="footer-logos">
+    <img src="img/logo/MSU-core-logo-400x300px.png" alt="Montana State University">
+    <img src="img/logo/313113596_515193623951842_6200689429514158209_n.jpg" alt="University of Nyíregyháza">
+    <img src="img/logo/hungaro-met-logo.png" alt="HungaroMet">
+    <img src="img/logo/mme.png" alt="MME BirdLife Hungary">
+  </div>
+  Montana State University · University of Nyíregyháza · HungaroMet · MME BirdLife Hungary 
 </footer>
 
 <!-- ═══════════════════════════════════════════
@@ -447,6 +737,20 @@
 <div class="lightbox" id="lightbox">
   <img src="" alt="">
   <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FULLSCREEN CALIBRATION VIEWER
+     ═══════════════════════════════════════════ -->
+<div class="calib-fs" id="calibFs">
+  <div class="calib-fs-hud">
+    <span class="calib-fs-label" id="calibFsLabel"></span>
+    <button class="calib-fs-close" id="calibFsClose">&times;</button>
+  </div>
+  <div class="calib-fs-grid" id="calibFsGrid">
+    <!-- 5 rows × 4 cols = 20 cells, filled by JS -->
+  </div>
+  <div class="calib-fs-hint" id="calibFsHint">swipe or arrow-keys to navigate</div>
 </div>
 
 <script>
@@ -479,6 +783,126 @@
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(s => observer.observe(s));
+
+  // ── Fullscreen calibration viewer ──
+  (() => {
+    const DISTS = ['50 m', '150 m', '300 m', '600 m', '1 000 m'];
+    const STEPS = ['Original', 'Sobel edge detection', 'Crop A', 'Crop B'];
+    const DIST_KEYS = ['50m', '150m', '300m', '600m', '1000m'];
+    const STEP_PREFIXES = ['orig', 'sobel', 'cropA', 'cropB'];
+
+    const fs = document.getElementById('calibFs');
+    const fsGrid = document.getElementById('calibFsGrid');
+    const fsLabel = document.getElementById('calibFsLabel');
+    const fsHint = document.getElementById('calibFsHint');
+
+    // Build 20 fullscreen cells
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 4; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'calib-fs-cell';
+        const img = document.createElement('img');
+        img.src = `img/calib/web/${STEP_PREFIXES[c]}_${DIST_KEYS[r]}.jpg`;
+        img.alt = `${STEPS[c]} at ${DISTS[r]}`;
+        img.loading = 'lazy';
+        cell.appendChild(img);
+        fsGrid.appendChild(cell);
+      }
+    }
+
+    function updateLabel() {
+      const col = Math.round(fsGrid.scrollLeft / window.innerWidth);
+      const row = Math.round(fsGrid.scrollTop / window.innerHeight);
+      const r = Math.min(row, 4);
+      const c = Math.min(col, 3);
+      fsLabel.textContent = `${DISTS[r]}  \u2014  ${STEPS[c]}`;
+    }
+
+    function openAt(r, c) {
+      fs.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      fsHint.classList.remove('hidden');
+      // Scroll to the clicked cell
+      requestAnimationFrame(() => {
+        fsGrid.scrollTo({
+          left: c * window.innerWidth,
+          top: r * window.innerHeight,
+          behavior: 'instant'
+        });
+        updateLabel();
+      });
+      // Hide hint after first scroll
+      fsGrid.addEventListener('scroll', () => fsHint.classList.add('hidden'), { once: true });
+    }
+
+    function close() {
+      fsGrid.querySelectorAll('.zoomed').forEach(c => c.classList.remove('zoomed'));
+      fsGrid.style.overflow = 'auto';
+      fs.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Thumbnail clicks
+    document.querySelectorAll('#calibThumbs .ct-cell').forEach(cell => {
+      cell.addEventListener('click', () => {
+        openAt(+cell.dataset.r, +cell.dataset.c);
+      });
+    });
+
+    // Close button
+    document.getElementById('calibFsClose').addEventListener('click', close);
+
+    // Escape key
+    document.addEventListener('keydown', e => {
+      if (!fs.classList.contains('open')) return;
+      if (e.key === 'Escape') { close(); return; }
+      // Arrow key navigation
+      const col = Math.round(fsGrid.scrollLeft / window.innerWidth);
+      const row = Math.round(fsGrid.scrollTop / window.innerHeight);
+      let nr = row, nc = col;
+      if (e.key === 'ArrowRight') nc = Math.min(col + 1, 3);
+      else if (e.key === 'ArrowLeft') nc = Math.max(col - 1, 0);
+      else if (e.key === 'ArrowDown') nr = Math.min(row + 1, 4);
+      else if (e.key === 'ArrowUp') nr = Math.max(row - 1, 0);
+      else return;
+      e.preventDefault();
+      fsGrid.scrollTo({
+        left: nc * window.innerWidth,
+        top: nr * window.innerHeight,
+        behavior: 'smooth'
+      });
+    });
+
+    // Update label on scroll
+    fsGrid.addEventListener('scroll', updateLabel);
+
+    // Click-to-zoom on fullscreen images
+    fsGrid.addEventListener('click', e => {
+      const cell = e.target.closest('.calib-fs-cell');
+      if (!cell) return;
+      if (cell.classList.contains('zoomed')) {
+        cell.classList.remove('zoomed');
+        // Re-enable grid snapping
+        fsGrid.style.overflow = 'auto';
+      } else {
+        // Remove zoom from any other cell first
+        fsGrid.querySelectorAll('.zoomed').forEach(c => c.classList.remove('zoomed'));
+        cell.classList.add('zoomed');
+        // Disable grid scrolling while zoomed so panning works
+        fsGrid.style.overflow = 'hidden';
+        // Center scroll on the click position within the image
+        const img = cell.querySelector('img');
+        const rect = img.getBoundingClientRect();
+        const clickX = (e.clientX - rect.left) / rect.width;
+        const clickY = (e.clientY - rect.top) / rect.height;
+        requestAnimationFrame(() => {
+          cell.scrollLeft = (img.scrollWidth * clickX) - (cell.clientWidth / 2);
+          cell.scrollTop = (img.scrollHeight * clickY) - (cell.clientHeight / 2);
+        });
+      }
+    });
+
+  })();
 </script>
 
 </body>
